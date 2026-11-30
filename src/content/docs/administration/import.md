@@ -4,7 +4,7 @@ title: "Katalon: Metadaten- und Medienimport"
 
 ## Zweck
 
-Der Metadatenimport dient der Massenerfassung von Datensätzen aus tabellarischen oder XML-basierten Quelldaten. Typische Anwendungsfälle:
+Der Metadatenimport dient der Massenerfassung von Datensätzen aus tabellarischen, XML-basierten oder feldbasierten Quelldaten. Typische Anwendungsfälle:
 
 - Migration aus einem Altsystem (Excel-Listen, Access-Datenbanken als CSV-Export)
 - Initialerfassung von Beständen aus vorhandenen Inventartabellen
@@ -30,7 +30,7 @@ Felder des Vokabulars im CSV-Import.
 
 | Eigenschaft | Details |
 |---|---|
-| Dateiformate | CSV, TSV, Excel (.xlsx), XML |
+| Dateiformate | CSV, TSV, Excel (.xlsx), XML, MARC 21, PICA+, allegro-C (siehe [Feldbasierte Formate](#feldbasierte-formate)) |
 | Zeichenkodierung | UTF-8 (mit oder ohne BOM); Windows-1252 und ISO-8859-1 werden erkannt, im Mapping-Schritt anzeigbar und umstellbar |
 | Trennzeichen | Automatische Erkennung: Komma (`,`), Semikolon (`;`), Tabulator (`\t`), Pipe (`\|`) |
 | Kopfzeile | Pflicht — erste Zeile wird als Spaltennamen interpretiert |
@@ -38,6 +38,32 @@ Felder des Vokabulars im CSV-Import.
 | XML | Zwei-Schritt-Flow: Upload, dann Record-Element wählen |
 
 Die Trennzeichenerkennung analysiert die ersten 4 KB der Datei und wählt das häufigste Zeichen aus den unterstützten Trennzeichen.
+
+---
+
+## Feldbasierte Formate
+
+:::note[Verfügbar ab Version 1.53.0]
+Import von MARC 21, PICA+ und allegro-C.
+:::
+
+| Format | Varianten | Selektor im Mapping |
+|---|---|---|
+| MARC 21 | ISO 2709 (`.mrc`, `.marc`), MARCMaker (`.mrk`) | `001`, `245$a`, `LDR` |
+| PICA+ | normalisiert, binär, Importformat, Plain (`.pp`, `.pica`, `.plain`) | `003@$0`, `021A$a`, `209A/01$a` |
+| allegro-C | Grunddatei (`.alg`), externe Datei (`.adt`, `.cdt`) | `#00`, `#20`, `#245$a`; Untersätze `1/#20` |
+
+Das Format erkennt Katalon am Dateiinhalt. MARCXML läuft über den XML-Import.
+
+- **Ablauf:** wie bei CSV in vier Schritten. Jeder Selektor ist eine Zeile der Mapping-Tabelle, der Beispielwert stammt aus dem ersten Datensatz, der das Feld enthält.
+- **Wiederholte Felder** werden zu mehreren Werten. Ordnest du Unterfelder desselben Feldes den Subfeldern eines Containers zu (z. B. `700$a` und `700$4`), bleiben sie je Feldvorkommen zusammen. Das gilt für Unterfelder, die je Feld höchstens einmal vorkommen.
+- **MARC-Bedeutung:** Unter gängigen Selektoren steht im Mapping die Bedeutung, z. B. `245$a` „Titel: Haupttitel“ und `100$a` „Hauptperson (Urheber): Name“.
+- **MARC-Indikatoren:** Trägt ein Feld in der Datei unterschiedliche Indikatoren, gibt es zusätzlich Selektoren wie `264_#1$c` (`#` steht für ein Leerzeichen).
+- **allegro-Kategorien** erscheinen unter ihrer Nummer. Die Bedeutung ergibt sich aus der Konfiguration deiner allegro-Datenbank. Untersätze gehören zum Hauptdatensatz und tragen ihre Stufe als Präfix.
+- **allegro-Steuerzeichen** wie `¬` (Nichtsortierzeichen) entfernst du mit dem Transform `replace`. `.alg`-Dateien werden mit dreistelligen Kategorien gelesen.
+- **Zeichenkodierung:** MARC liest UTF-8 und MARC-8 (laut Leader). Bei PICA+ und allegro lässt sie sich im Mapping-Schritt umstellen, auch auf DOS (CP437, CP850). Einzelne OstWest-Sonderzeichen ersetzt du mit `replace`.
+- **Fehlerhafte Datensätze** stoppen den Upload mit einer Meldung samt Datensatznummer.
+- PICA-Daten bitte als PICA+ exportieren.
 
 ---
 
@@ -59,7 +85,7 @@ Zuvor gab es den Knopf nur nach abgeschlossenem Import. Außerdem erschien ein n
 
 Wenn der Upload fehlschlägt:
 - Datei oder Summe der gemeinsam gewählten Dateien ist größer als 500 MB → Upload aufteilen
-- Dateiformat nicht unterstützt → CSV, TSV, Excel oder XML verwenden
+- Dateiformat nicht unterstützt → CSV, TSV, Excel, XML, MARC 21, PICA+ oder allegro verwenden
 - Umlaute falsch → im Mapping-Schritt unter **Zeichenkodierung** die richtige Kodierung wählen oder die Datei als UTF-8 speichern
 
 ### Schritt 2: Mapping
@@ -333,7 +359,7 @@ Spalten, die auf den leeren String gemappt sind oder nicht im Mapping erscheinen
 
 | Einschränkung | Details |
 |---|---|
-| Unterstützte Metadatenformate | CSV, TSV, Excel (.xlsx) und XML. |
+| Unterstützte Metadatenformate | CSV, TSV, Excel (.xlsx), XML, MARC 21, PICA+ und allegro-C. |
 | Max. 500 MB je Upload-Anfrage | Betreiber-Konfiguration `importer_max_upload_size_mb`, Default 500 MB. Bei mehreren XML-Dateien darf ihre Gesamtgröße das Limit nicht überschreiten. |
 | Bilddateien in separatem Schritt | Die Zuordnung kann im Metadatenimport vorbereitet werden; die Dateien werden danach im Medien-Tab hochgeladen. |
 | Bestehende Datensätze | `skip`, `merge` und `replace` werden unterstützt. Bei `skip` können Medienreferenzen ergänzt werden, ohne Metadaten zu ändern. |

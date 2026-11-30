@@ -4,7 +4,7 @@ title: "Katalon: Metadata and Media Import"
 
 ## Purpose
 
-Metadata import is used for bulk-creating records from tabular or XML-based source data. Typical use cases:
+Metadata import is used for bulk-creating records from tabular, XML-based, or field-based source data. Typical use cases:
 
 - Migration from a legacy system (Excel lists, Access database CSV exports)
 - Initial data entry of holdings from existing inventory tables
@@ -30,7 +30,7 @@ Vocabulary fields in CSV import.
 
 | Property | Details |
 |---|---|
-| File formats | CSV, TSV, Excel (.xlsx), XML |
+| File formats | CSV, TSV, Excel (.xlsx), XML, MARC 21, PICA+, allegro-C (see [Field-based formats](#field-based-formats)) |
 | Character encoding | UTF-8 (with or without BOM); Windows-1252 and ISO-8859-1 are detected, shown in the mapping step, and can be switched |
 | Delimiter | Automatic detection: comma (`,`), semicolon (`;`), tab (`\t`), pipe (`\|`) |
 | Header row | Required — the first row is interpreted as column names |
@@ -38,6 +38,32 @@ Vocabulary fields in CSV import.
 | XML | Two-step flow: upload, then select the record element |
 
 Delimiter detection analyzes the first 4 KB of the file and picks the most frequent character among the supported delimiters.
+
+---
+
+## Field-based formats
+
+:::note[Available since version 1.53.0]
+Import of MARC 21, PICA+, and allegro-C.
+:::
+
+| Format | Variants | Selector in mapping |
+|---|---|---|
+| MARC 21 | ISO 2709 (`.mrc`, `.marc`), MARCMaker (`.mrk`) | `001`, `245$a`, `LDR` |
+| PICA+ | normalized, binary, import format, plain (`.pp`, `.pica`, `.plain`) | `003@$0`, `021A$a`, `209A/01$a` |
+| allegro-C | base file (`.alg`), external file (`.adt`, `.cdt`) | `#00`, `#20`, `#245$a`; sub-records `1/#20` |
+
+Katalon detects the format from the file content. MARCXML goes through the XML import.
+
+- **Flow:** four steps, as for CSV. Each selector is a row in the mapping table; the sample value comes from the first record that contains the field.
+- **Repeated fields** become multiple values. When you map subfields of one field to the subfields of a container (for example `700$a` and `700$4`), they stay together per field occurrence. This applies to subfields that occur at most once per field.
+- **MARC meaning:** common selectors show their meaning in the mapping table, e.g. `245$a` “Title: main title” and `100$a` “Main entry: person: name”.
+- **MARC indicators:** if a field carries differing indicators in the file, additional selectors such as `264_#1$c` appear (`#` stands for a blank).
+- **allegro categories** appear under their number. Their meaning follows from your allegro database configuration. Sub-records belong to the main record and carry their level as a prefix.
+- **allegro control characters** such as `¬` (non-sorting marker) can be removed with the `replace` transform. `.alg` files are read with three-character categories.
+- **Character encoding:** MARC reads UTF-8 and MARC-8 (per leader). For PICA+ and allegro you can switch it in the mapping step, including DOS (CP437, CP850). Replace individual OstWest special characters with `replace`.
+- **Broken records** stop the upload with a message naming the record number.
+- Please export PICA data as PICA+.
 
 ---
 
@@ -59,7 +85,7 @@ Previously the button only appeared after a finished import. Also, a field to be
 
 If the upload fails:
 - The file, or the combined size of the jointly selected files, exceeds 500 MB → split the upload
-- Unsupported file format → use CSV, TSV, Excel, or XML
+- Unsupported file format → use CSV, TSV, Excel, XML, MARC 21, PICA+, or allegro
 - Umlauts look wrong → pick the right encoding under **Character encoding** in the mapping step, or save the file as UTF-8
 
 ### Step 2: Mapping
@@ -333,7 +359,7 @@ Columns mapped to an empty string, or not appearing in the mapping, are ignored.
 
 | Limitation | Details |
 |---|---|
-| Supported metadata formats | CSV, TSV, Excel (.xlsx), and XML. |
+| Supported metadata formats | CSV, TSV, Excel (.xlsx), XML, MARC 21, PICA+, and allegro-C. |
 | Max. 500 MB per upload request | Operator configuration `importer_max_upload_size_mb`, default 500 MB. For multiple XML files, their combined size must not exceed the limit. |
 | Image files in a separate step | The assignment can be prepared during metadata import; the files are then uploaded in the Media tab. |
 | Existing records | `skip`, `merge`, and `replace` are supported. With `skip`, media references can be added without changing metadata. |
