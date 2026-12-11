@@ -180,7 +180,7 @@ Eingabe und Anzeige von Datumsangaben in der Admin-UI wie im Portal, einschließ
 
 Im Erfassungsformular können Sie Tagesdaten in den gängigen Schreibweisen eingeben: `26.11.1980`, `26/11/1980`, `26-11-1980`, `1980-11-26`, `1980/11/26` oder `1980.11.26`. Monatsangaben gehen als `11.1980` oder `11/1980`. Tag und Monat stehen bei Schrägstrich und Bindestrich wie im Deutschen vorn. Zeiträume trennen Sie mit `bis`, `–` oder ` - ` mit Leerzeichen, etwa `1.6.1980 - 26.6.1980`. Zweistellige Jahre werden abgelehnt, weil das Jahrhundert offen bliebe.
 
-Wie ein Datum angezeigt wird, legen Sie im Schema-Editor unter **Anzeigeformat** fest. Ohne Angabe erscheint es in ISO-Form (`1980-11-26`). Das Muster setzen Sie aus Platzhaltern zusammen:
+Wie ein Datum angezeigt wird, legen Sie im Schema-Editor unter **Anzeigeformat** fest. Ohne Angabe erscheint es in ISO-Form (`1980-11-26`). Sie können eine Vorlage wählen oder das Muster über die anklickbaren Bausteine und Trennzeichen im Editor zusammenklicken — direktes Tippen und Bearbeiten im Eingabefeld funktioniert ebenfalls:
 
 | Platzhalter | Bedeutung | Beispiel für den 26.06.1980 |
 |---|---|---|

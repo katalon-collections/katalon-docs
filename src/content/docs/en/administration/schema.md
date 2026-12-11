@@ -180,7 +180,7 @@ Entry and display of dates in the admin UI match the portal, including "43 BCE",
 
 In the data-entry form you can type day-level dates in the common notations: `26.11.1980`, `26/11/1980`, `26-11-1980`, `1980-11-26`, `1980/11/26` or `1980.11.26`. Months work as `11.1980` or `11/1980`. With slashes and hyphens the day comes first, then the month. Separate ranges with `to`, `–` or ` - ` with spaces, for example `1.6.1980 - 26.6.1980`. Two-digit years are rejected because the century would be unclear.
 
-Set how a date is displayed in the schema editor under **Display format**. Without a pattern, dates appear in ISO form (`1980-11-26`). Build the pattern from tokens:
+Set how a date is displayed in the schema editor under **Display format**. Without a pattern, dates appear in ISO form (`1980-11-26`). Pick a preset or assemble a pattern by clicking the token and separator buttons in the editor — typing or editing the pattern directly also works:
 
 | Token | Meaning | Example for 26 June 1980 |
 |---|---|---|
