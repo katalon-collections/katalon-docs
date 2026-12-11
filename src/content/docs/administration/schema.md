@@ -632,6 +632,7 @@ fields:
 | `sort_order` | Integer | Nein | Index in Liste | Reihenfolge im Formular |
 | `target_subtype` | String | Nein | `null` | Nur für diesen Subtyp gültig |
 | `settings` | Objekt | Nein | `{}` | Feldtyp-spezifische Optionen |
+| `is_public`, `is_facet`, `is_searchable`, `is_translatable`, `show_in_detail`, `show_in_list`, `detail_slot`, `detail_role` | Boolean bzw. String | Nein | wie beim Anlegen im Formular | Sichtbarkeit und Anzeige des Feldes. Ein nicht öffentliches Feld wird keine Facette, Unterfelder erscheinen nie als Listenspalte. Ab Version 1.54.0. |
 
 ### Dry-Run
 
@@ -646,6 +647,22 @@ Wenn die Option **Dry-Run** aktiviert ist, wird die Datei geparst und ausgewerte
 Standardmäßig werden Felder, die bereits unter dem gleichen `name` existieren, übersprungen. Mit der Option **Bestehende überschreiben** werden bestehende Felder mit den Werten aus der Importdatei aktualisiert.
 
 Der `name` eines Feldes kann nach dem Anlegen nicht mehr geändert werden — er dient als Identifikationsschlüssel beim Import.
+
+### Schema exportieren
+
+:::note[Verfügbar ab Version 1.54.0]
+:::
+
+**Export** neben **Import** in der Kopfzeile der Schemata lädt die Felder des gewählten Datensatztyps als YAML-Datei herunter, z. B. `schema-occurrence-work.yaml`. Die Datei hat dasselbe Format wie der Import und lässt sich auf derselben oder einer anderen Instanz wieder einlesen.
+
+- Ist links **Alle / Global** gewählt, enthält die Datei alle Felder des Typs. Bei einem gewählten Subtyp enthält sie die allgemeinen Felder und die Felder dieses Subtyps, also genau die angezeigte Liste.
+- Gelöschte Felder fehlen. Feldgruppen enthalten ihre Unterfelder unter `children`.
+- Vokabulare stehen mit ihrem Namen in der Datei. Fehlt ein Vokabular auf der Zielinstanz, legt der Import es leer an.
+- Sichtbarkeit und Anzeige (öffentlich, Facette, Detail- und Listenansicht) werden mit exportiert und beim Import übernommen.
+
+Für einen Übertrag auf eine andere Instanz die Datei dort mit **Dry-Run** prüfen und danach importieren. Mit **Bestehende überschreiben** gleicht der Import vorhandene Felder an die Datei an.
+
+Feste Relationstypen eigener Relationsfelder sind nicht Teil der Datei. Sie müssen auf der Zielinstanz bereits im Relationstyp-Vokabular stehen, sonst meldet der Import einen Fehler für dieses Feld. Felder für Vokabularbegriffe gehören zu einem bestimmten Vokabular und lassen sich deshalb nur auf derselben Instanz wieder einlesen.
 
 ---
 

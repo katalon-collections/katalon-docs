@@ -632,6 +632,7 @@ Equivalent JSON format:
 | `sort_order` | Integer | No | Index in list | Order in the form |
 | `target_subtype` | String | No | `null` | Only valid for this subtype |
 | `settings` | Object | No | `{}` | Field-type-specific options |
+| `is_public`, `is_facet`, `is_searchable`, `is_translatable`, `show_in_detail`, `show_in_list`, `detail_slot`, `detail_role` | Boolean or string | No | as when creating the field in the form | Visibility and display of the field. A non-public field never becomes a facet, sub-fields never appear as list columns. From version 1.54.0. |
 
 ### Dry run
 
@@ -646,6 +647,22 @@ If the **Dry run** option is enabled, the file is parsed and evaluated, but noth
 By default, fields that already exist under the same `name` are skipped. With the **Overwrite existing** option, existing fields are updated with the values from the import file.
 
 A field's `name` cannot be changed after creation — it serves as the identification key on import.
+
+### Exporting a schema
+
+:::note[Available from version 1.54.0]
+:::
+
+**Export** next to **Import** in the header of the schema screen downloads the fields of the selected record type as a YAML file, e.g. `schema-occurrence-work.yaml`. The file uses the import format and can be read back on the same or another instance.
+
+- With **All / Global** selected on the left, the file holds every field of the type. With a subtype selected, it holds the generic fields plus that subtype's fields, exactly the list on screen.
+- Deleted fields are left out. Field groups carry their sub-fields under `children`.
+- Vocabularies appear by name. If a vocabulary is missing on the target instance, the import creates it empty.
+- Visibility and display settings (public, facet, detail and list view) are exported and applied on import.
+
+To transfer a schema to another instance, check the file there with **Dry run** first, then import it. With **Overwrite existing**, the import brings existing fields in line with the file.
+
+Fixed relation types of custom relation fields are not part of the file. They must already exist in the relation type vocabulary of the target instance, otherwise the import reports an error for that field. Fields for vocabulary terms belong to one specific vocabulary and can therefore only be read back on the same instance.
 
 ---
 
