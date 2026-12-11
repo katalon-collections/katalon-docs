@@ -173,6 +173,26 @@ Entry and display of dates in the admin UI match the portal, including "43 BCE",
 
 **Years BCE**: Enter `43 BCE` or `-43`, and Katalon stores `-0042`. Stored values, the API, imports and exports use the ISO 8601 year numbering with year 0: 1 BCE = `0000`, 43 BCE = `-0042`, 44 BCE = `-0043`. The calendar button in the form is available only for plain dates without BCE, uncertainty or range.
 
+#### Entry formats and display format
+
+:::note[Available since version 1.54.0]
+:::
+
+In the data-entry form you can type day-level dates in the common notations: `26.11.1980`, `26/11/1980`, `26-11-1980`, `1980-11-26`, `1980/11/26` or `1980.11.26`. Months work as `11.1980` or `11/1980`. With slashes and hyphens the day comes first, then the month. Separate ranges with `to`, `–` or ` - ` with spaces, for example `1.6.1980 - 26.6.1980`. Two-digit years are rejected because the century would be unclear.
+
+Set how a date is displayed in the schema editor under **Display format**. Without a pattern, dates appear in ISO form (`1980-11-26`). Build the pattern from tokens:
+
+| Token | Meaning | Example for 26 June 1980 |
+|---|---|---|
+| `d` / `dd` | day | `26` / `26` |
+| `M` / `MM` | month number | `6` / `06` |
+| `MMM` / `MMMM` | month name, short / long | `Jun` / `June` (German `Juni` / `Juni`) |
+| `y` / `yy` / `yyyy` | year | `1980` / `80` / `1980` |
+| `EEE` / `EEEE` | weekday, short / long | `Thu` / `Thursday` |
+| `'text'` | literal text | `'on'` gives `on` |
+
+`EEEE, MMMM d, yyyy` gives "Thursday, June 26, 1980", for example. Each language has its own pattern, for German for example `EEEE, d. MMMM yyyy` ("Donnerstag, 26. Juni 1980"). Month and weekday names follow the display language. A language without its own pattern uses the first pattern set, with translated names. Month and year values leave out the missing parts with their separators: the same pattern shows `1980-06` as "June 1980" and `1980` as "1980". Additions such as "ca.", "(uncertain)", "BCE" and ranges are kept. The format applies in the portal, in the admin list and as a preview below the input field. Values are still stored as ISO, and the API, imports and exports use ISO as well.
+
 Examples of fields:
 - Date created
 - Date acquired

@@ -173,7 +173,25 @@ Eingabe und Anzeige von Datumsangaben in der Admin-UI wie im Portal, einschließ
 
 **Jahre vor Christus**: Geben Sie `43 v. Chr.` oder `-43` ein, Katalon speichert `-0042`. Gespeichert werden Jahre nach der ISO-8601-Zählung mit Jahr 0: 1 v. Chr. = `0000`, 43 v. Chr. = `-0042`, 44 v. Chr. = `-0043`. API, Import und Export verwenden diese Werte. Der Kalender-Button im Formular steht nur für einfache Datumsangaben ohne v. Chr., Unschärfe oder Zeitraum zur Verfügung.
 
-Beispiele für Felder:
+#### Eingabeformate und Anzeigeformat
+
+:::note[Verfügbar ab Version 1.54.0]
+:::
+
+Im Erfassungsformular können Sie Tagesdaten in den gängigen Schreibweisen eingeben: `26.11.1980`, `26/11/1980`, `26-11-1980`, `1980-11-26`, `1980/11/26` oder `1980.11.26`. Monatsangaben gehen als `11.1980` oder `11/1980`. Tag und Monat stehen bei Schrägstrich und Bindestrich wie im Deutschen vorn. Zeiträume trennen Sie mit `bis`, `–` oder ` - ` mit Leerzeichen, etwa `1.6.1980 - 26.6.1980`. Zweistellige Jahre werden abgelehnt, weil das Jahrhundert offen bliebe.
+
+Wie ein Datum angezeigt wird, legen Sie im Schema-Editor unter **Anzeigeformat** fest. Ohne Angabe erscheint es in ISO-Form (`1980-11-26`). Das Muster setzen Sie aus Platzhaltern zusammen:
+
+| Platzhalter | Bedeutung | Beispiel für den 26.06.1980 |
+|---|---|---|
+| `d` / `dd` | Tag | `26` / `26` |
+| `M` / `MM` | Monat als Zahl | `6` / `06` |
+| `MMM` / `MMMM` | Monatsname kurz / lang | `Juni` / `Juni` (Englisch `Jun` / `June`) |
+| `y` / `yy` / `yyyy` | Jahr | `1980` / `80` / `1980` |
+| `EEE` / `EEEE` | Wochentag kurz / lang | `Do.` / `Donnerstag` |
+| `'Text'` | wörtlicher Text | `'am'` ergibt `am` |
+
+`EEEE, d. MMMM yyyy` ergibt zum Beispiel „Donnerstag, 26. Juni 1980“. Für jede Sprache gibt es ein eigenes Muster, für Englisch etwa `EEEE, MMMM d, yyyy` („Thursday, June 26, 1980“). Monats- und Wochentagsnamen folgen der Anzeigesprache. Eine Sprache ohne eigenes Muster übernimmt das erste gesetzte, mit übersetzten Namen. Bei Monats- und Jahresangaben entfallen die fehlenden Teile samt Trennzeichen: Dasselbe Muster zeigt `1980-06` als „Juni 1980“ und `1980` als „1980“. Zusätze wie „ca.“, „(unsicher)“, „v. Chr.“ und Zeiträume bleiben erhalten. Das Format gilt im Portal, in der Admin-Liste und als Vorschau unter dem Eingabefeld. Gespeichert wird weiterhin ISO, ebenso in API, Import und Export.
 
 Beispiele für Felder:
 - Entstehungsdatum
