@@ -17,9 +17,13 @@ Katalon ships with pre-built adapters for the most important international autho
 | **Wikidata** | `wikidata` | Structured knowledge base by Wikimedia. Worldwide entities of all kinds with direct cross-links. |
 | **GeoNames** | `geonames` | Geographic database with worldwide place names and coordinates. |
 | **VIAF** | `viaf` | Virtual International Authority File (merges national authority files). |
-| **Getty AAT** | `aat` | Art & Architecture Thesaurus of the Getty Research Institute via SPARQL. |
+| **Getty AAT** | `aat` | Art & Architecture Thesaurus of the Getty Research Institute. |
 | **Getty TGN** | `tgn` | Thesaurus of Geographic Names of the Getty Research Institute via SPARQL. |
 | **ICONCLASS** | `iconclass` | Iconographic classification system for art and cultural history. |
+
+:::note[Available from version 1.53.0]
+The AAT search takes the preferred German term. Concepts without one show the English term. The language is stored with the value and written to the LIDO export.
+:::
 
 ---
 

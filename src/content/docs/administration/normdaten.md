@@ -17,9 +17,13 @@ Katalon bringt vorbereitete Adapter für die wichtigsten internationalen Normdat
 | **Wikidata** | `wikidata` | Strukturierte Wissensdatenbank von Wikimedia. Weltweite Entitäten aller Art mit direkten Cross-Links. |
 | **GeoNames** | `geonames` | Geografische Datenbank mit weltweiten Ortsnamen und Koordinaten. |
 | **VIAF** | `viaf` | Virtual International Authority File (Zusammenführung nationaler Normdateien). |
-| **Getty AAT** | `aat` | Art & Architecture Thesaurus des Getty Research Institute via SPARQL. |
+| **Getty AAT** | `aat` | Art & Architecture Thesaurus des Getty Research Institute. |
 | **Getty TGN** | `tgn` | Thesaurus of Geographic Names des Getty Research Institute via SPARQL. |
 | **ICONCLASS** | `iconclass` | Ikonografisches Klassifikationssystem für Kunst und Kulturgeschichte. |
+
+:::note[Verfügbar ab Version 1.53.0]
+Die AAT-Suche übernimmt den deutschen Vorzugsbegriff. Gibt es zu einem Konzept keinen, erscheint der englische. Die Sprache wird am Wert gespeichert und im LIDO-Export ausgegeben.
+:::
 
 ---
 
