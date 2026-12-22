@@ -71,3 +71,23 @@ Hier können Administratoren für die Rollen `editor`, `cataloger` und `viewer` 
 
 ### Rolle ändern oder Konto deaktivieren
 In der Benutzerliste kann die Rolle bestehender Benutzer direkt angepasst werden. Benutzer können zudem deaktiviert werden (Login wird gesperrt, ohne den Account zu löschen). Das eigene Konto kann aus Sicherheitsgründen nicht selbst herabgestuft werden.
+
+---
+
+## Anmeldung über die Institution (SSO)
+
+:::note[In Planung]
+Aktuell meldet man sich in Katalon mit einem lokalen Konto aus E-Mail und Passwort an. Die Anmeldung über die Institution ist geplant.
+:::
+
+Geplant ist eine Anbindung über OpenID Connect (OIDC):
+
+| Anmeldedienst der Institution | Anbindung |
+|---|---|
+| Keycloak, Microsoft Entra ID, Authentik | direkt über OIDC |
+| Shibboleth (SAML) | über eine Brücke wie Keycloak oder SATOSA |
+| LDAP, Active Directory | über Keycloak |
+
+Die Zwei-Faktor-Anmeldung übernimmt dabei der Anmeldedienst. Die Gruppen aus dem Anmeldedienst, auch LDAP-Gruppen, bestimmen dann, wer Zugang erhält und mit welcher [Rolle](#die-rollen-im-überblick).
+
+Der Aufwand für die Einrichtung hängt vom vorhandenen Anmeldedienst ab. Bei einem OIDC-Dienst registriert die IT Katalon als Anwendung, trägt die Zugangsdaten in die Konfiguration ein und ordnet Gruppen den Rollen zu. Shibboleth und LDAP brauchen zusätzlich die Brücke, die die Institution selbst betreibt.

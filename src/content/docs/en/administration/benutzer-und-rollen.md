@@ -66,3 +66,23 @@ Here, administrators can define for the `editor`, `cataloger`, and `viewer` role
 
 ### Changing a role or deactivating an account
 In the user list, the role of an existing user can be adjusted directly. Users can also be deactivated (login is blocked without deleting the account). For security reasons, you cannot demote your own account.
+
+---
+
+## Institutional sign-in (SSO)
+
+:::note[Planned]
+Currently you sign in to Katalon with a local account using email and password. Institutional sign-in is planned.
+:::
+
+The planned integration uses OpenID Connect (OIDC):
+
+| Institution's identity service | Connection |
+|---|---|
+| Keycloak, Microsoft Entra ID, Authentik | directly via OIDC |
+| Shibboleth (SAML) | via a bridge such as Keycloak or SATOSA |
+| LDAP, Active Directory | via Keycloak |
+
+The identity service handles two-factor authentication. Its groups, including LDAP groups, then determine who gets access and with which [role](#roles-at-a-glance).
+
+Setup effort depends on the existing identity service. With an OIDC service, your IT department registers Katalon as an application, adds the credentials to the configuration and maps groups to roles. Shibboleth and LDAP additionally require the bridge, which the institution runs itself.
