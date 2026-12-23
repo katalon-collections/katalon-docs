@@ -21,7 +21,7 @@ Katalon bringt vorbereitete Adapter für die wichtigsten internationalen Normdat
 | **Getty TGN** | `tgn` | Thesaurus of Geographic Names des Getty Research Institute via SPARQL. |
 | **ICONCLASS** | `iconclass` | Ikonografisches Klassifikationssystem für Kunst und Kulturgeschichte. |
 
-:::note[Verfügbar ab Version 1.53.0]
+:::note[Verfügbar ab Version 1.54.0]
 Die AAT-Suche übernimmt den deutschen Vorzugsbegriff. Gibt es zu einem Konzept keinen, erscheint der englische. Die Sprache wird am Wert gespeichert und im LIDO-Export ausgegeben.
 :::
 

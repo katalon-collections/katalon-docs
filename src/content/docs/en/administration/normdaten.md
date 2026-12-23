@@ -21,7 +21,7 @@ Katalon ships with pre-built adapters for the most important international autho
 | **Getty TGN** | `tgn` | Thesaurus of Geographic Names of the Getty Research Institute via SPARQL. |
 | **ICONCLASS** | `iconclass` | Iconographic classification system for art and cultural history. |
 
-:::note[Available from version 1.53.0]
+:::note[Available from version 1.54.0]
 The AAT search takes the preferred German term. Concepts without one show the English term. The language is stored with the value and written to the LIDO export.
 :::
 
